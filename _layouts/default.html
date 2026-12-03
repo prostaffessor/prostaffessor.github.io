@@ -19,7 +19,7 @@
 		{% if page.image %}<span class="image main"><img src="assets/images/{{ page.image }}" alt="" /></span>{% endif
 		%}
 		<p>
-			{{ page.content }}
+			{{ page.content | replace: 'class="lang-kr"', 'class="lang-kr" data-nosnippet' }}
 		</p>
 	</article>
 

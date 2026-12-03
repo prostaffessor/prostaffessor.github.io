@@ -2,7 +2,7 @@
     <title>{{ site.title }}</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <meta name="description" content="{{ site.title }} - {{ site.description }}" />
+    <meta name="description" content="The Computational Science Laboratory (CSL) at Incheon National University investigates foundational AI algorithms and AI4X applications in science, robotics, and healthcare." />
     {% if page.noindex %}
     <meta name="robots" content="noindex, nofollow, noimageindex" />
     {% else %}
@@ -19,7 +19,6 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="{{ site.title }}" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:url" content="{{ site.url }}/" />
     <meta property="og:title" content="{{ site.title }}" />
     <meta property="og:description" content="{{ site.description }}" />
@@ -50,6 +49,7 @@
           "url": "{{ site.url }}/",
           "name": {{ site.title | jsonify }},
           "description": {{ site.description | jsonify }},
+          "inLanguage": "en",
           "image": {
             "@type": "ImageObject",
             "@id": "{{ site.url }}/#primaryimage",
@@ -65,7 +65,8 @@
           "@id": "{{ site.url }}/#webpage",
           "url": "{{ site.url }}/",
           "name": {{ site.title | jsonify }},
-          "description": "{{ site.title }} - {{ site.description }}",
+          "description": "The Computational Science Laboratory (CSL) at Incheon National University investigates foundational AI algorithms and AI4X applications in science, robotics, and healthcare.",
+          "inLanguage": "en",
           "isPartOf": { "@id": "{{ site.url }}/#website" },
           "primaryImageOfPage": { "@id": "{{ site.url }}/#primaryimage" },
           "image": { "@id": "{{ site.url }}/#primaryimage" },
