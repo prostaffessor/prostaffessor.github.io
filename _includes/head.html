@@ -3,25 +3,90 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <meta name="description" content="{{ site.title }} - {{ site.description }}" />
+    {% if page.noindex %}
+    <meta name="robots" content="noindex, nofollow, noimageindex" />
+    {% else %}
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="{{ site.url }}/" />
+    {% endif %}
 
-    <!-- Open Graph / KakaoTalk / Facebook / LinkedIn / Slack -->
+    <!-- Representative Image Hints for Search Engines -->
+    <meta name="thumbnail" content="{{ site.url }}/assets/images/og-image.jpg" />
+    <meta itemprop="image" content="{{ site.url }}/assets/images/og-image.jpg" />
+    <link rel="image_src" href="{{ site.url }}/assets/images/og-image.jpg" />
+
+    <!-- Open Graph / KakaoTalk / Facebook / LinkedIn / Slack / Naver -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://prostaffessor.github.io/" />
+    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:url" content="{{ site.url }}/" />
     <meta property="og:title" content="{{ site.title }}" />
     <meta property="og:description" content="{{ site.description }}" />
-    <meta property="og:image" content="https://prostaffessor.github.io/assets/images/og-image.jpg" />
-    <meta property="og:image:secure_url" content="https://prostaffessor.github.io/assets/images/og-image.jpg" />
+    <meta property="og:image" content="{{ site.url }}/assets/images/og-image.jpg" />
+    <meta property="og:image:secure_url" content="{{ site.url }}/assets/images/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="{{ site.title }}" />
+    <meta property="og:image:alt" content="{{ site.title }} - {{ site.description }}" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://prostaffessor.github.io/" />
+    <meta name="twitter:url" content="{{ site.url }}/" />
     <meta name="twitter:title" content="{{ site.title }}" />
     <meta name="twitter:description" content="{{ site.description }}" />
-    <meta name="twitter:image" content="https://prostaffessor.github.io/assets/images/og-image.jpg" />
+    <meta name="twitter:image" content="{{ site.url }}/assets/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="{{ site.title }} - {{ site.description }}" />
+
+    {% unless page.noindex %}
+    <!-- Structured Data (JSON-LD) for Google Search Representative Image -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "{{ site.url }}/#website",
+          "url": "{{ site.url }}/",
+          "name": {{ site.title | jsonify }},
+          "description": {{ site.description | jsonify }},
+          "image": {
+            "@type": "ImageObject",
+            "@id": "{{ site.url }}/#primaryimage",
+            "url": "{{ site.url }}/assets/images/og-image.jpg",
+            "contentUrl": "{{ site.url }}/assets/images/og-image.jpg",
+            "width": 1200,
+            "height": 630,
+            "caption": {{ site.title | jsonify }}
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "{{ site.url }}/#webpage",
+          "url": "{{ site.url }}/",
+          "name": {{ site.title | jsonify }},
+          "description": "{{ site.title }} - {{ site.description }}",
+          "isPartOf": { "@id": "{{ site.url }}/#website" },
+          "primaryImageOfPage": { "@id": "{{ site.url }}/#primaryimage" },
+          "image": { "@id": "{{ site.url }}/#primaryimage" },
+          "thumbnailUrl": "{{ site.url }}/assets/images/og-image.jpg"
+        },
+        {
+          "@type": "ResearchOrganization",
+          "@id": "{{ site.url }}/#organization",
+          "name": {{ site.title | jsonify }},
+          "url": "{{ site.url }}/",
+          "email": {{ site.email | jsonify }},
+          "image": { "@id": "{{ site.url }}/#primaryimage" },
+          "parentOrganization": {
+            "@type": "CollegeOrUniversity",
+            "name": {{ site.description | jsonify }}
+          }
+        }
+      ]
+    }
+    </script>
+    {% endunless %}
 
     <link rel="stylesheet" href="{{ 'assets/css/main.css' | relative_url }}" />
     <!--[if lte IE 9]><link rel="stylesheet" href="{{ 'assets/css/ie9.css' | relative_url }}" /><![endif]-->

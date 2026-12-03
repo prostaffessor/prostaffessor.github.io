@@ -2,6 +2,7 @@
 layout: default
 title: Gallery
 order: 10
+noindex: true
 photos:
   - filename: "20210110.jpg" 
     caption: "겨울의 시작, 서울" # 캡션 예시
@@ -12,22 +13,7 @@ photos:
   # 사진을 계속 추가하세요
 ---
 
-<div class="gallery-container">
-  {% for photo in page.photos %}
-    <div class="gallery-item" onclick="openModal(this)" 
-         data-src="{{ 'assets/photos/' | relative_url }}{{ photo.filename }}" 
-         data-caption="{{ photo.caption | default: '' }}">
-      
-      <img src="{{ 'assets/photos/' | relative_url }}{{ photo.filename }}" 
-           alt="{{ photo.caption | default: 'Gallery Image' }}" 
-           loading="lazy">
-      
-      <div class="item-overlay">
-        <span class="overlay-text">View</span>
-      </div>
-    </div>
-  {% endfor %}
-</div>
+<div class="gallery-container" id="galleryContainer"></div>
 
 <div id="imageModal" class="modal" onclick="closeModal(event)">
   <span class="close-btn" onclick="closeModal(event)">&times;</span>
@@ -183,6 +169,54 @@ photos:
 </style>
 
 <script>
+// 갤러리 사진 목록 (히든 #Gallery 진입 시에만 로드하여 검색엔진 크롤링 방지)
+(function() {
+    var galleryPhotos = [
+        {% for photo in page.photos %}
+        { file: {{ photo.filename | jsonify }}, caption: {{ photo.caption | default: "" | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+    ];
+    var galleryBaseUrl = {{ 'assets/photos/' | relative_url | jsonify }};
+    var galleryLoaded = false;
+    function loadGalleryImages() {
+        if (galleryLoaded) return;
+        var container = document.getElementById("galleryContainer");
+        if (!container) return;
+        galleryLoaded = true;
+        galleryPhotos.forEach(function(photo) {
+            var src = galleryBaseUrl + photo.file;
+            var item = document.createElement("div");
+            item.className = "gallery-item";
+            item.setAttribute("data-src", src);
+            item.setAttribute("data-caption", photo.caption || "");
+            item.onclick = function() { openModal(this); };
+            var img = document.createElement("img");
+            img.src = src;
+            img.alt = photo.caption || "Gallery Image";
+            img.loading = "lazy";
+            var overlay = document.createElement("div");
+            overlay.className = "item-overlay";
+            var overlayText = document.createElement("span");
+            overlayText.className = "overlay-text";
+            overlayText.textContent = "View";
+            overlay.appendChild(overlayText);
+            item.appendChild(img);
+            item.appendChild(overlay);
+            container.appendChild(item);
+        });
+    }
+    function checkAndLoadGallery() {
+        if (window.location.hash === "#Gallery" || /\/gallery(\.html)?$/i.test(window.location.pathname)) {
+            loadGalleryImages();
+        }
+    }
+    window.addEventListener("hashchange", checkAndLoadGallery);
+    document.addEventListener("DOMContentLoaded", checkAndLoadGallery);
+    if (document.readyState !== "loading") {
+        checkAndLoadGallery();
+    }
+})();
+
 // 모달 열기 함수
 function openModal(element) {
     const modal = document.getElementById("imageModal");

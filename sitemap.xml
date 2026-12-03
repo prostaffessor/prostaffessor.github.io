@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://prostaffessor.github.io/</loc>
+    <image:image>
+      <image:loc>https://prostaffessor.github.io/assets/images/og-image.jpg</image:loc>
+      <image:title>Computational Science Laboratory - Incheon National University</image:title>
+    </image:image>
+  </url>
+</urlset>
