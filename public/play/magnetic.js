@@ -64,8 +64,9 @@ CSLPlay.magnetic=({surface,t,$,label,coords,resize,wake,motion})=>{
       if(last&&now-last<(awake?15:38)&&!motion.matches)return true;
       const {w,h,c}=box, dt=Math.min(2.8,(now-last)/16.7)||1;last=now;
       if(!motion.matches){age+=dt*.016;animated+=dt*.016}
-      const width=Math.min(w*.91,h*1.61),height=width*.417;
-      const cy=h*.45, tilt=Math.sin(age*.54)*.018-.061;
+      const room=h-(h<300?26:40), cy=room/2;
+      const width=Math.min(w*.9,Math.max(1,room)*1.68),height=width*.417;
+      const halo=Math.min(.94,(cy-6)/(height*.89)),tilt=Math.sin(age*.54)*.018-.061;
       if(hoverUntil&&now>hoverUntil)pointer=null;
       const px=pointer?.x*w,py=pointer?.y*h;
       const reach=width*(.17+.16*burst),r2=reach**2;
@@ -81,7 +82,7 @@ CSLPlay.magnetic=({surface,t,$,label,coords,resize,wake,motion})=>{
         }
         c.fillStyle=colors[p.k];
         const d=p.r*width/525;
-        c.fillRect(w*.5+x*width*.978,cy+(y+tilt*x)*height*.94,d,d);
+        c.fillRect(w*.5+x*width*.978,cy+(y+tilt*x)*height*(p.orbit===undefined ? .94 : halo),d,d);
       }
       c.globalAlpha=.94;
       let color=-1,energy=0;

@@ -129,3 +129,52 @@ body:has(.big-play[open]){overflow:hidden}
 .cabinet .splash{position:absolute;top:59%;left:50%;transform:translate(-50%,-50%);padding:8px 18px;border:1px solid #ffdc91;background:#190e38e8;color:#ffea81;box-shadow:3px 3px 0 #a93376;max-width:80%}
 .cabinet .splash svg{height:clamp(12px,3.1cqw,21px);width:auto;filter:drop-shadow(0 2px 0 #a34867)}
 @media(max-height:480px){.big-play .splash{top:61%;padding:3px 8px;min-height:34px}.big-play .splash svg{height:12px}}
+
+/* Replace the carousel controls with a playable preview of each activity. */
+.previews,.play .back-to-games,.play-slot .play .chooser{display:none}
+.play-slot .play{position:relative}
+.play-slot .play .back-to-games{display:flex;align-items:center;min-height:44px;font-size:14px;gap:8px;font-weight:510}
+.play-slot .play[data-mode=magnetic] .back-to-games,
+.play-slot .play[data-mode=magnetic] .play-nav button:not(.expand),
+.play-slot .play[data-mode=magnetic] .crosses i:nth-child(2){display:none}
+.play-slot .play[data-mode=magnetic] .expand{position:absolute;right:-10px;top:-11px;color:#7789a9}
+.play-slot .play[data-mode=magnetic] .expand:hover{color:var(--blue);background:none;border-color:transparent}
+.play-slot .play[data-mode=magnetic] .screen{min-height:clamp(272px,28vw,418px)}
+.play-slot .play[data-mode=magnetic] figcaption{display:block;margin-top:clamp(16px,4cqw,24px)}
+.play-slot .play[data-mode=magnetic] .previews{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;
+ gap:clamp(10px,3.3cqw,19px);margin-inline:auto;width:min(96%,512px)
+}
+.preview-game{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.mini-scene{width:100%;display:block;aspect-ratio:2;overflow:hidden;border-radius:8px;
+ position:relative;background:#e5ecfa;filter:saturate(.63);transition:filter 260ms ease,transform 220ms ease}
+.mini-scene:after{content:"";position:absolute;inset:0;border:1px solid #36478320;border-radius:inherit}
+.preview-game .mini-scene canvas{pointer-events:none;width:100%;height:100%}
+.mini-label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:clamp(12px,3cqw,14px);font-weight:525;line-height:1.4;letter-spacing:-.024em}
+.mini-label svg{color:var(--blue);width:.76em}
+.preview-game:focus-visible .mini-scene,.preview-game:active .mini-scene{filter:none}
+@media(hover:hover) and (pointer:fine){
+  .preview-game:hover .mini-scene{filter:saturate(1.14);transform:translateY(-3px)}
+}
+@media(max-width:700px){
+  .play-slot .play[data-mode=magnetic] .screen{min-height:clamp(178px,51vw,327px)}
+  .play-slot .play[data-mode=magnetic] .previews{width:min(100%,480px)}
+  .play-slot .play[data-mode=magnetic] .invite{bottom:1%}
+  .intro{gap:27px}
+  .preview-game{gap:6px}
+  .mini-scene{border-radius:6px}
+}
+@container(max-width:325px){
+ .mini-label{font-size:11px;gap:3px}
+ .mini-label:lang(ko){font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .preview-game .mini-scene,.preview-game:hover .mini-scene{transition:none;transform:none}
+}
+
+@media(min-width:701px){.play-slot .play[data-mode=magnetic] .invite{bottom:2.1%}}
+@media(max-width:470px){
+ .intro.shell{padding-top:32px}
+ .intro .identity h1{margin-block:17px 19px}
+ .intro .pi{margin-top:19px}
+}

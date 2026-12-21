@@ -112,6 +112,19 @@
       surface.replaceChildren(retry);
     }
   }
+  const previews=[...root.querySelectorAll('.preview-game')], back=$('.back-to-games');
+  let latest=0;
+  previews.forEach((b,i)=>b.onclick=()=>{
+    const keyboard=b.matches(':focus-visible');
+    latest=i;select(i+1);
+    if(keyboard)back.focus({preventScroll:true});
+  });
+  function returnToGames(){
+    const keyboard=back.matches(':focus-visible');
+    select(0);
+    if(keyboard)previews[latest].focus({preventScroll:true});
+  }
+  back.onclick=returnToGames;
   chooser.onclick=()=>showMenu(menu.hidden);
   menu.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
     chooser.focus({preventScroll:true});
@@ -135,6 +148,7 @@
   dialog.oncancel=e=>{e.preventDefault();if(!menu.hidden)showMenu(false);else close()};
   dialog.onclick=e=>{if(e.target===dialog)close()};
   root.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menu.hidden&&!dialog.open&&index){e.preventDefault();returnToGames();return}
     if(e.key==='Escape'&&!menu.hidden){e.preventDefault();showMenu(false);chooser.focus()}
     if(e.target===chooser&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1));

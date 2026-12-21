@@ -9,7 +9,7 @@ const origin='https://prostaffessor.github.io';
 const image=await sharp('dist/csl-cover-v3.jpg').metadata();
 assert.equal(image.width,1200);
 assert.equal(image.height,630);
-for(const file of ['stage','magnetic','minimum','fourier','breaker','arcade']){
+for(const file of ['stage','magnetic','minimum','fourier','breaker','arcade','miniatures']){
   await access('dist/play/'+file+'.js');
 }
 const papers=parse(await text('src/data/publications.yaml'));
@@ -19,6 +19,7 @@ for(const lang of ['en','ko']){
   const html=await text('dist/'+(lang==='ko'?'ko/':'')+'index.html');
   assert(html.includes('data-mode="magnetic"')&&html.includes('/play/stage.js'));
   assert.equal((html.match(/data-index="/g)||[]).length,4);
+  assert.equal((html.match(/class="preview-game"/g)||[]).length,3);
   const hero=html.split('class="focus"')[1].split('</ul>')[0];
   assert( hero.includes(lab.focus) );
   const rendered=[...hero.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1].replaceAll('&amp;','&'));
