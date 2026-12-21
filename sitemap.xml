@@ -1,11 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://prostaffessor.github.io/</loc>
-    <image:image>
-      <image:loc>https://prostaffessor.github.io/assets/images/og-image.jpg</image:loc>
-      <image:title>Computational Science Laboratory - Incheon National University</image:title>
-    </image:image>
-  </url>
-</urlset>
+<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://prostaffessor.github.io/</loc></url><url><loc>https://prostaffessor.github.io/research/</loc></url><url><loc>https://prostaffessor.github.io/professor/</loc></url><url><loc>https://prostaffessor.github.io/members/</loc></url><url><loc>https://prostaffessor.github.io/publications/</loc></url><url><loc>https://prostaffessor.github.io/positions/</loc></url><url><loc>https://prostaffessor.github.io/ko/</loc></url><url><loc>https://prostaffessor.github.io/ko/research/</loc></url><url><loc>https://prostaffessor.github.io/ko/professor/</loc></url><url><loc>https://prostaffessor.github.io/ko/members/</loc></url><url><loc>https://prostaffessor.github.io/ko/publications/</loc></url><url><loc>https://prostaffessor.github.io/ko/positions/</loc></url></urlset>

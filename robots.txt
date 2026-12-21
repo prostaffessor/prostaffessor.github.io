@@ -1,6 +1,4 @@
 User-agent: *
 Disallow: /assets/photos/
 Disallow: /gallery
-Disallow: /gallery.html
-
 Sitemap: https://prostaffessor.github.io/sitemap.xml
