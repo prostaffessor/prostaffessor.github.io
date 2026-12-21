@@ -1,0 +1,55 @@
+---
+import { lab, professor, link, research, papers, num } from '../lib/data';
+import Arrow from './Arrow.astro';
+import Figure from './Figure.astro';
+import Glyph from './Glyph.astro';
+import Paper from './Paper.astro';
+const {lang:l}=Astro.props, en=l==='en';
+---
+<section class="intro shell">
+  <div class="identity">
+    <div class="eyebrow university">{professor.university[l]}</div>
+    <h1>
+      {en
+        ? <>Computational<br/>Science<br/><span>Laboratory</span></>
+        : <>계산과학<span>연구실</span><small lang="en">Computational Science Laboratory</small></>}
+    </h1>
+    <div class="focus">
+      <strong lang="en">{lab.focus}</strong>
+      <ul aria-label={en?'Research methods':'핵심 연구 기법'}>
+        {lab.keywords.map(keyword=><li>{keyword[l]}</li>)}
+      </ul>
+    </div>
+    <a href={link(l,'professor')} class="pi">
+      <img src="/woo.webp" alt="" width="46" height="46"/>
+      <div><strong>{lab.professor[l]}<Arrow size={16}/></strong><small>{en?'Principal Investigator':'연구책임자'}</small></div>
+    </a>
+  </div>
+  <Figure lang={l}/>
+</section>
+<div class="shell">
+  <a href={link(l,'positions')} class="notice">
+    <span><span class="dot"></span>{en?'Open positions':'연구원 모집'}</span>
+    <div>{lab.opening[l]} <span class="term">{lab.term[l]}</span></div><Arrow size={22}/>
+  </a>
+  <section class="block">
+    <div class="rowtitle">
+      <h2>{en?'Research areas':'연구 분야'}</h2>
+      <a class="more" href={link(l,'research')}>{en?'All research':'전체 연구'} <Arrow dir="right"/></a>
+    </div>
+    <div class="areas">
+      {research.areas.map((a,i)=><a href={link(l,'research')+'#area-'+(i+1)}>
+        <div><Glyph i={i}/><span class="mono">{num(i)}</span></div>
+        <h3>{en?a.title.en.replace('AI for ',''):a.subtitle.ko}</h3>
+        <Arrow size={22}/>
+      </a>)}
+    </div>
+  </section>
+  <section class="block recent">
+    <div class="rowtitle">
+      <h2>{en?'Recent publications':'최근 논문'}</h2>
+      <a href={link(l,'publications')} class="more">{en?'All publications':'전체 논문'}<Arrow dir="right"/></a>
+    </div>
+    {papers.journals.slice(0,3).map(p=><Paper paper={p}/>)}
+  </section>
+</div>

@@ -1,0 +1,26 @@
+- group:
+    en: M.S. Students
+    ko: 석사 과정
+  names:
+  - en: Taeyoung Jang
+    ko: 장태영
+- group:
+    en: Undergraduate Researchers
+    ko: 학부 연구생
+  names:
+  - en: Juho Lee
+    ko: 이주호
+  - en: Yunsang Park
+    ko: 박윤상
+  - en: Chanhoe Kim
+    ko: 김찬회
+  - en: Yunseo Yeo
+    ko: 여윤서
+- group:
+    en: Alumni
+    ko: 졸업생
+  names:
+  - en: 'Juhyun Yeom (Initial Placement: Graduate Student, Yonsei University)'
+    ko: '염주현 (첫 소속기관: 연세대학교 대학원)'
+  - en: 'Jiho Han (Initial Placement: SSP)'
+    ko: '한지호 (첫 소속기관: 에스에스피)'

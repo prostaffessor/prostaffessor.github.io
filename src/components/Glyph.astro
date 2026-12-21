@@ -1,0 +1,10 @@
+---
+const {i}=Astro.props;
+const repeat=(n,fn)=>Array.from({length:n},(_,k)=>fn(k));
+---
+<svg class="glyph" width="60" height="60" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+{ i===0 && repeat(6,k=><ellipse cx="32" cy="32" rx="29" ry="11.5" transform={'rotate('+k*30+' 32 32)'}/>) }
+{ i===1 && repeat(9,k=><path d={`M3 ${23+3.2*k}C17 ${-19+7*k} 44 ${80-7*k} 61 ${10+3.6*k}`}/>) }
+{ i===2 && repeat(12,k=><ellipse cx="32" cy="32" rx={5+2*k} ry={28-k} transform={'rotate('+k*12+' 32 32)'}/>) }
+{ i===3 && repeat(8,k=><path d={`M6 ${20+k*3.4}l26 -14 26 14-26 14z`}/>) }
+</svg>

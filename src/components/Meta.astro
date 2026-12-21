@@ -1,0 +1,29 @@
+---
+import {lab, professor, link, labels} from '../lib/data';
+const {lang, page, journal=false}=Astro.props;
+const title=journal?'Field notes':page==='home'?lab.name[lang]+' · '+professor.university[lang]:labels[page][lang]+' · '+lab.name[lang];
+const desc=journal?'Field notes':professor.university[lang]+' · '+lab.professor[lang]+' — '+lab.focus+' · '+lab.keywords.map(k=>k[lang]).join(' · ');
+const share=new URL('/csl-cover-v2.jpg',Astro.site);
+const canonical=new URL(journal?'/notes/':link(lang,page),Astro.site);
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<link rel="icon" type="image/svg+xml" href="/mark.svg"/>
+<meta name="description" content={desc}/>
+<meta name="robots" content={journal?'noindex, nofollow, noimageindex, nosnippet':'index, follow, max-image-preview:large'}/>
+{journal && <meta name="referrer" content="no-referrer"/>}
+<link rel="canonical" href={canonical}/>
+{!journal && ['en','ko','x-default'].map(l => <link rel="alternate" hreflang={l} href={new URL(link(l,page),Astro.site)}/>)}
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={desc}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content={lang==='en'?'en_US':'ko_KR'}/>
+<meta property="og:image" content={share}/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content={lab.name[lang]+' · '+professor.university[lang]}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content={share}/>

@@ -1,0 +1,59 @@
+---
+import '../styles/notes.css';
+import Meta from '../components/Meta.astro';
+import Arrow from '../components/Arrow.astro';
+import { entries } from '../lib/notes';
+import { num } from '../lib/data';
+import notes from '../lib/viewer.js?raw';
+const items=await entries();
+---
+<!doctype html>
+<html lang="en">
+  <head><Meta lang="en" journal/></head>
+  <body id="top">
+    <header>
+      <a href="/" data-ko="/ko/" class="back"><Arrow dir="left"/> CSL</a>
+      <span class="album">Family Journal</span>
+      <button class="language" hidden>한국어</button>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Field <em>notes</em></h1>
+        <div class="tools" hidden>
+          <button class="mode" aria-pressed="true" aria-label="Story view" data-mode="story">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14"/></svg>
+          </button>
+          <button class="mode" aria-pressed="false" aria-label="Grid view" data-mode="grid">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>
+          </button>
+        </div>
+      </div>
+      <section class="story">
+        {items.map((p,i)=><figure class:list={{vertical:p.height>p.width}} id={'frame-'+num(i)}>
+          <button class="enlarge" aria-label={'Enlarge photo '+num(i)} data-src={p.source}>
+            <img src={p.small} srcset={p.srcset} sizes="(max-width: 700px) 94vw, (max-width: 1380px) 86vw, 1152px" width={p.width} height={p.height} loading={i===0?'eager':'lazy'} alt={p.caption.en||p.caption.ko||p.date}/>
+          </button>
+          <figcaption>
+            <time hidden={!p.caption.ko && !p.caption.en} datetime={p.date}>{p.date.replaceAll('-',' . ')}</time>
+            {['ko','en'].map(l=><div lang={l} hidden={l!=='en'}>
+              <h2>{p.caption[l]||p.caption.ko||p.caption.en||new Intl.DateTimeFormat(l==='ko'?'ko-KR':'en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(p.date))}</h2>
+              {(p[l]||p.ko||p.en)&&<p>{p[l]||p.ko||p.en}</p>}
+            </div>)}
+            <span>{num(i)} / {String(items.length).padStart(2,'0')}</span>
+          </figcaption>
+        </figure>)}
+      </section>
+    </main>
+    <footer><a href="#top">↑ &nbsp; Top</a></footer>
+    <dialog aria-label="Photo viewer">
+      <button class="close" aria-label="Close">×</button>
+      <img alt="" class="full"/>
+      <div class="bar">
+        <button class="previous" aria-label="Previous"><Arrow dir="left" size={24}/></button>
+        <div aria-live="polite"><small></small><strong></strong></div>
+        <button class="next" aria-label="Next"><Arrow dir="right" size={24}/></button>
+      </div>
+    </dialog>
+    <script is:inline set:html={notes}></script>
+  </body>
+</html>

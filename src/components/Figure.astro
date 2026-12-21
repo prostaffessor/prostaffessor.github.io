@@ -1,0 +1,22 @@
+---
+import Arrow from './Arrow.astro';
+import draw from '../lib/figure.js?raw';
+const {lang}=Astro.props;
+const en=lang==='en';
+const names=en?['Trefoil knot','Möbius strip','Torus link']:['세잎매듭','뫼비우스 띠','토러스 링크'];
+---
+<figure class="model" data-names={JSON.stringify(names)}>
+  <div class="stage">
+    <i></i><i></i><i></i><i></i>
+    <canvas width="1200" height="1000" tabindex="0" role="img" aria-label={en?'Drag or use arrow keys to rotate the 3D model':'드래그 또는 방향키로 3차원 모형 회전'}></canvas>
+    <noscript><img src="/trefoil.webp" alt={names[0]}/></noscript>
+  </div>
+  <figcaption>
+    <span aria-live="polite"><b>FIG. 01</b> <span>{names[0]}</span></span>
+    <div>
+      <button aria-label={en?'Previous figure':'이전 도형'}><Arrow dir="left" size={17}/></button>
+      <button aria-label={en?'Next figure':'다음 도형'}><Arrow dir="right" size={17}/></button>
+    </div>
+  </figcaption>
+</figure>
+<script is:inline set:html={draw}></script>

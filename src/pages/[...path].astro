@@ -1,0 +1,70 @@
+---
+import '../styles/base.css';
+import Meta from '../components/Meta.astro';
+import Home from '../components/Home.astro';
+import Inside from '../components/Inside.astro';
+import Arrow from '../components/Arrow.astro';
+import {labels,langs,link,lab,nav,professor} from '../lib/data';
+export function getStaticPaths(){
+  return langs.flatMap(lang=>Object.keys(labels).map(page=>({
+    params:{path:link(lang,page).slice(1,-1)||undefined},props:{lang,page}
+  })));
+}
+const {lang,page}=Astro.props, en=lang==='en', other=en?'ko':'en';
+---
+<!doctype html>
+<html lang={lang}>
+  <head><Meta lang={lang} page={page}/></head>
+  <body id="top">
+    <a class="skip" href="#content">{en?'Skip to content':'본문 바로가기'}</a>
+    <header>
+      <div class="shell topbar">
+        <a class="brand" href={link(lang)} aria-label={lab.name[lang]}><img src="/mark.svg" alt="" width="37" height="37"/>CSL</a>
+        <nav id="mainnav" aria-label={en?'Navigation':'주 메뉴'}>
+          {nav.map(key=><a href={link(lang,key)} aria-current={key===page?'page':undefined}>{labels[key][lang]}</a>)}
+        </nav>
+        <a href={link(other,page)} class="switch" lang={other} hreflang={other} aria-label={en?'한국어로 보기':'View in English'}>
+          <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><ellipse cx="10" cy="10" rx="3.6" ry="8.3"/><path d="M2 10h16"/></svg>
+          {en?'한국어':'English'}
+        </a>
+        <button class="menu" aria-controls="mainnav" aria-expanded="false" aria-label={en?'Menu':'메뉴'}><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="content">
+      {page==='home'?<Home lang={lang}/>:<Inside lang={lang} page={page}/>}
+    </main>
+    <footer class="shell">
+      <div>
+        <strong>{lab.name[lang]}</strong>
+        <span>{professor.university[lang]}</span>
+        <span>{lab.address[lang]}</span>
+      </div>
+      <a href={'mailto:'+professor.email}>{professor.email} <Arrow size={17}/></a>
+      <a href="#top">{en?'Back to top':'맨 위로'} <Arrow dir="up" size={17}/></a>
+      <a class="imprint" href={en?'/notes/':'/notes/#ko'} data-hidden rel="nofollow" aria-label={en?'Field notes':'기록'}><img src="/mark.svg" width="25" height="25" alt=""/></a>
+    </footer>
+    <script is:inline>
+      (()=>{
+        const menu=document.querySelector('.menu'),nav=document.querySelector('#mainnav');
+        const toggle=open=>{menu.setAttribute('aria-expanded',open);nav.classList.toggle('opened',open)};
+        menu.onclick=()=>toggle(!nav.classList.contains('opened'));
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('opened')){toggle(false);menu.focus()}});
+        document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)});
+        const language=document.querySelector('.switch');
+        const target=language.getAttribute('href');
+        const sync=()=>{language.href=target+location.hash};
+        sync();window.addEventListener('hashchange',sync);
+      })();
+    </script>
+    {page==='home' && <script is:inline>
+      (() => {
+        const paths={Research:'research',Professor:'professor',Members:'members',Publications:'publications',Gallery:'notes'};
+        function priorLink(){
+          const section=paths[location.hash.slice(1)];
+          if(section)location.replace(section==='notes'?document.querySelector('[data-hidden]').href:document.querySelector('#mainnav a[href*="'+section+'"]').href);
+        }
+        priorLink();window.addEventListener('hashchange',priorLink);
+      })();
+    </script>}
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+import Arrow from './Arrow.astro';
+const {paper:p,number}=Astro.props;
+const year=p.venue?.match(/\b(19|20)\d{2}$/)?.[0];
+---
+<article class="paper">
+  <span class="mono">{number ? '['+number+']' : year}</span>
+  <div>
+    <h3>{p.url?<a href={p.url}>{p.title} <Arrow/></a>:p.title}</h3>
+    {p.authors && <p>{p.authors.split(/(Woo, H\.-M\.|Hyun-Myung Woo)/g).map((s,i)=>i%2?<strong>{s}</strong>:s)}</p>}
+    {p.venue && <em>{p.venue}</em>}
+  </div>
+</article>

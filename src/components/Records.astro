@@ -1,0 +1,10 @@
+---
+const {groups,lang:l}=Astro.props;
+---
+{groups.map((section,i)=><section class="record" id={'section-'+(i+1)}>
+  <h2>{section.heading[l]}</h2>
+  <div>{section.entries.map(item=><div class="item">
+    <h3>{item.title[l]}</h3>
+    {item.detail && <p>{item.detail[l]}</p>}
+  </div>)}</div>
+</section>)}

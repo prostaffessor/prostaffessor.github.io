@@ -1,0 +1,97 @@
+# 새 논문은 해당 목록 맨 위에 추가합니다. 번호와 합계는 자동 계산됩니다.
+# 링크가 있으면 title 아래에 url: "https://doi.org/..." 를 추가합니다.
+review:
+- title: 'PiLENS: A Lightweight Embedding and 1D Convolutional Neural Network for piRNA Classification'
+- title: A Comprehensive Review on Methodological Evolution and Application Trends in Semi-Supervised Regression
+journals:
+- title: Digital-Twin-Based Sensor-Free Virtual Mapping for Autonomous Mobile Robot Localization
+  authors: Lee, Hae-Chan, Hyun-Myung Woo, Sungtae Shin
+  venue: International Journal of Precision Engineering and Manufacturing, 2026
+- title: Adaptive Sequence-to-Sequence Learning for Long-Term PMSM Temperature Prediction
+  authors: Jun Young Lee, Hyun-Myung Woo, Hyundoo Jeong
+  venue: AIP Advances 16, no. 4, 2026
+- title: 'A framework for parametric and predictive uncertainty quantification in the E3SM Land Model: Assessing the impact of site and observable heterogeneity'
+  authors: Jiang, Z., Isenberg, N.M., Subba, T., Woo, H.-M., Serbin, S.P., Urban, N.M., Kuang, C.
+  venue: Journal of Advances in Modeling Earth Systems, 2026
+- title: Integrating Patient-Derived Organoids and Personalized Immunotherapy for Precision Pancreatic Cancer Management
+  authors: Wonmin Lee¶, Hyun-Myung Woo¶, Ja Hyang Cho and Man S. Kim
+  venue: Fronteirs in Oncology, 2025
+- title: 'PixelCut: A Unified Solution for Zero-Configuration 16S rRNA Trimming via Computer Vision'
+  authors: Doingin Kim, Woo Jin Kim, Hyun-Myung Woo¶, Hyundoo Jeong¶
+  venue: Current Issues in Molecular Biology, 2025
+- title: Effect of Mechanical Environment Alterations in 3D Stem Cell Culture on the Therapeutic Potential of Extracellular Vesicles
+  authors: Kang, W.Y., Jung, S., Jeong, H., Woo, H.-M., Kang, M.-H., Bae, H., Cha, J.M.
+  venue: Biomaterials Research, 2025
+- title: Optimal Decision Making in High-Throughput Virtual Screening Pipelines
+  authors: Woo, H.-M., Qian, X., Tan, L., Jha, S., Alexander, F. J., Dougherty, E. R., Yoon, B.-J.
+  venue: Patterns, 2023
+- title: Neural Message Passing for Optimal Experimental Design in Complex Uncertain Systems
+  authors: Chen, Q., Chen, X., Woo, H.-M., Yoon, B.-J.
+  venue: Engineering Applications of Artificial Intelligence, 2023
+- title: Optimal High-Throughput Virtual Screening Pipeline for Efficient Selection of Redox-Active Organic Materials
+  authors: Woo, H.-M.¶, Allam, O.¶, Chen, J., Jang, S. S., Yoon, B.-J.
+  venue: iScience, 2023
+- title: AI-Enabled, Implantable, Multichannel Wireless Telemetry for Photodynamic Therapy
+  authors: Kim, W. S.¶, Khot, M. I.¶, Woo, H.-M.¶, Hong, S., Baek, D.-H., Maisey, T., Daniels, B., Coletta, P., Yoon, B.-J., Jayne, D., Park, S. I.
+  venue: Nature Communications, 2022
+- title: Accelerating Optimal Experimental Design for Robust Synchronization of Uncertain Kuramoto Oscillator Model Using Machine Learning
+  authors: Woo, H.-M., Hong, Y., Kwon, B., Yoon, B.-J.
+  venue: IEEE Transactions on Signal Processing
+- title: 'MONACO: Accurate Biological Network Alignment Through Optimal Neighborhood Matching Between Focal Nodes'
+  authors: Woo, H.-M., Yoon, B.-J.
+  venue: Bioinformatics, 2020
+- title: A Novel Approach Using an Inductive Loading to Lower the Resonant Frequency of a Mushroom-Shaped High Impedance Surface
+  authors: Gu, M., Vorobiev, D., Kim, W. S., Chien, H.-T., Woo, H.-M., Hong, S. C., Park, S. I.
+  venue: Progress In Electromagnetics Research M, 2020
+- title: 'NAPAbench 2: A Network Synthesis Algorithm for Generating Realistic Protein-Protein Interaction (PPI) Network Families'
+  authors: Woo, H.-M.¶, Jeong, H.¶, Yoon, B.-J.
+  venue: PLOS ONE, 2020
+- title: Reduced Complexity ML Signal Detection for Spatially Multiplexed Signal Transmission Over MIMO Systems With Two Transmit Antennas
+  authors: Woo, H.-M., Kim, J., Yi, J.-H., Cho, Y.-S.
+  venue: IEEE Transactions on Vehicular Technology, 2010
+- title: A Computationally Efficient ML Signal Detection Technique for MIMO Systems With Two Spatial Streams
+  authors: Woo, H.-M., Kim, J., Yi, J.-H., Choi, S. Y., Cho, Y.-S.
+  venue: SK Telecom Review, 2009
+- title: A Computationally Efficient Search Space for QRM-MLD Signal Detection
+  authors: Hur, H., Woo, H.-M., Yang, W.-Y., Bahng, S. J., Park, Y.-O., Kim, J.
+  venue: IEICE Transactions on Communications, 2009
+- title: A Novel Soft Output Generation Method for Spatially Multiplexed MIMO Systems
+  authors: Hur, H., Woo, H.-M., Bahng, S. J., Park, Y.-O., Kim, J.
+  venue: KICS Journal, 2008
+- title: An Improved Search Space for QRM-MLD Signal Detection
+  authors: Hur, H., Woo, H.-M., Yang, W.-Y., Bahng, S. J., Park, Y.-O., Kim, J.
+  venue: KICS Journal, 2008
+conferences:
+- title: Enabling machine learning-assisted discovery of polyamines for solid-state CO₂ capture
+  authors: A N M Nafiz Abeer, Junhe Chen, Alif Bin Abdul Qayyum, Zhihao Feng, Hyun-Myung Woo, Seung Soon Jang, and Byung-Jun Yoon
+  venue: NeurIPS 2025 Workshop on Tackling Climate Change with Machine Learning, 2025
+- title: Accelerated discovery of high-performance polyamines for solid-state direct CO₂ capture via efficient simulations and Bayesian optimization
+  authors: Junhe Chen, A N M Nafiz Abeer, Alif Bin Abdul Qayyum, Zhihao Feng, Hyun-Myung Woo, Byung-Jun Yoon, and Seung Soon Jang
+  venue: NeurIPS 2025 Workshop on AI for Accelerated Materials Design (AI4Mat), 2025
+- title: AI-Enabled High-Throughput Wireless Telemetry for Effective Photodynamic Therapy
+  authors: Kim, W.S., Woo, H.-M., Khot, M.I., Hong, S., Jayne, D.G., Yoon, B.-J., Park, S.I.
+  venue: 55th Asilomar Conference on Signals, Systems, and Computers, 2021
+- title: Network-Based RNA Structural Alignment Through Optimal Local Neighborhood Matching
+  authors: Woo, H.-M., Yoon, B.-J.
+  venue: Asilomar Conference on Signals, Systems, and Computers, 2020
+- title: Machine Learning Enabled Adaptive Wireless Power Transmission System for Neuroscience Study
+  authors: Hyun-Myung Woo, Woo Seok Kim, Sungcheol Hong, Vivekanand Jeevakumar, Clay M. Smithhart, Theodore J. Price, Byung-Jun Yoon, and Sung Il Park
+  venue: Asilomar Conference on Signals, Systems, and Computers, 2020
+- title: Comprehensive Updates in Network Synthesis Models to Create An Improved Benchmark for Network Alignment Algorithms
+  authors: Hyun-Myung Woo, Hyundoo Jeong, and Byung-Jun Yoon
+  venue: ACM International Conference on Bioinformatics, Computational Biology, and Health Informatics (BCB), 2018
+- title: Reduced complexity ML signal detection for spatially multiplexed signal transmission over MIMO systems with two transmit antennas
+  authors: Hyun-Myung Woo and Jaekwon Kim
+  venue: KIIECT Fall Conference, 2009
+- title: Reduced complexity ML signal detection for spatially multiplexed signal transmission over MIMO systems with two transmit antennas
+  authors: Hyun-Myung Woo and Jaekwon Kim
+  venue: KIISE Gangwon Branch Conference, 2009
+- title: Reduced complexity ML signal detection for spatially multiplexed signal transmission over MIMO systems with two transmit antennas
+  authors: Hyun-Myung Woo, Jaekwon Kim, J. H. Yi, and Yong-Soo Cho
+  venue: JCCI, 2009
+- title: A Comparative Studies of Channel Shortening Techniques for OFDM System
+  authors: Hyun-Myung Woo and Jaekwon Kim
+  venue: KIIECT Summer Conference, 2008
+- title: An Improved Search Space for QRM-MLD Signal Detection
+  authors: Hoon Hur, Hyun-Myung Woo, W. Y. Yang, S. J. Bahng, Y. O. Park, and Jaekwon Kim
+  venue: JCCI, 2008

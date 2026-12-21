@@ -1,0 +1,205 @@
+name:
+  en: Hyun-Myung Woo, Ph.D.
+  ko: 우현명
+position:
+  en: Assistant Professor
+  ko: 조교수
+department:
+  en: Department of Biomedical & Robotics Engineering
+  ko: 바이오-로봇 시스템 공학과
+university:
+  en: Incheon National University
+  ko: 인천대학교
+email: hmwoo@inu.ac.kr
+links:
+  LinkedIn: https://www.linkedin.com/in/prostaffessor/
+  Github: https://github.com/prostaffessor?tab=repositories
+sections:
+- heading:
+    en: Education
+    ko: 학력
+  entries:
+  - title:
+      en: Ph.D. in Electrical & Computer Engineering
+      ko: 전기 및 컴퓨터 공학 박사 (Ph.D.)
+    detail:
+      en: Texas A&M University, 2022
+      ko: Texas A&M University, 2022
+  - title:
+      en: M.S. in Computer Science
+      ko: 컴퓨터 과학 석사 (M.S.)
+    detail:
+      en: Yonsei University, 2010
+      ko: 연세대학교, 2010
+  - title:
+      en: B.A. of Engineering (Summa Cum Laude)
+      ko: 공학 학사 (수석 졸업)
+    detail:
+      en: Yonsei University, 2008
+      ko: 연세대학교, 2008
+- heading:
+    en: Selected Experience
+    ko: 주요 경력
+  entries:
+  - title:
+      en: Assistant Professor
+      ko: 조교수
+    detail:
+      en: Incheon National University, 2023 - Present
+      ko: 인천대학교, 2023 - 현재
+  - title:
+      en: Research Associate
+      ko: 연구원
+    detail:
+      en: Brookhaven National Laboratory, 2022 - 2023
+      ko: 미국 브룩헤이븐 국립 연구소, 2022 - 2023
+  - title:
+      en: Senior Researcher
+      ko: 주임연구원
+    detail:
+      en: LG Electronics, 2016 - 2017
+      ko: LG 전자, 2016 - 2017
+  - title:
+      en: Embedded Software Engineer
+      ko: 임베디드 소프트웨어 엔지니어
+    detail:
+      en: IDIS, 2010 - 2013
+      ko: 아이디스, 2010 - 2013
+- heading:
+    en: Honors & Awards
+    ko: 수상 경력
+  entries:
+  - title:
+      en: Excellence in Teaching Award
+      ko: 우수 강의상
+    detail:
+      en: Incheon National University, 2026
+      ko: 인천대학교, 2026
+  - title:
+      en: Outstanding Paper
+      ko: 우수 논문상
+    detail:
+      en: KIIS 2025 Fall Conference, 2025
+      ko: KIIS 2025 추계 학술대회, 2025
+  - title:
+      en: Academic Research Award
+      ko: 학술 연구상
+    detail:
+      en: Incheon National University, 2024
+      ko: 인천대학교, 2024
+  - title:
+      en: Excellence in Teaching Award
+      ko: 우수 강의상
+    detail:
+      en: Incheon National University, 2024
+      ko: 인천대학교, 2024
+  - title:
+      en: Best Paper Award
+      ko: 우수 논문상
+    detail:
+      en: KIIECT Fall Conference, 2009
+      ko: KIIECT 추계 학술대회, 2009
+  - title:
+      en: The Grand Prize
+      ko: 최우수상
+    detail:
+      en: IDIS & ETNEWS Paper Contest, 2009
+      ko: 아이디스(IDIS) & 전자신문 논문 공모전, 2009
+  - title:
+      en: Summa Cum Laude
+      ko: 최우등 졸업 (Summa Cum Laude)
+    detail:
+      en: Yonsei University, 2008
+      ko: 연세대학교, 2008
+  - title:
+      en: Academic Excellence Scholarship
+      ko: 학업 우수 장학금
+    detail:
+      en: Yonsei University, 2005 - 2007
+      ko: 연세대학교, 2005 - 2007
+- heading:
+    en: Invited Talks
+    ko: 초청 강연
+  entries:
+  - title:
+      en: Optimal Computational Screening Campaign
+      ko: Optimal Computational Screening Campaign
+    detail:
+      en: Yonsei University, Sept 2026
+      ko: 연세대학교, 2026년 9월
+  - title:
+      en: Accelerating Bayesian Optimal Experimental Design using Deep Learning
+      ko: Accelerating Bayesian Optimal Experimental Design using Deep Learning
+    detail:
+      en: Inha University, Apr 2025
+      ko: 인하대학교, 2025년 4월
+  - title:
+      en: Designing and Optimizing High-Throughput Virtual Screening Pipelines
+      ko: Designing and Optimizing High-Throughput Virtual Screening Pipelines
+    detail:
+      en: KIIS Spring Conference (Special Session), Apr 2025
+      ko: 한국지능시스템학회(KIIS) 춘계 학술대회 특별세션, 2025년 4월
+  - title:
+      en: Optimal Computational Screening Campaign
+      ko: Optimal Computational Screening Campaign
+    detail:
+      en: Yonsei University, Oct 2024
+      ko: 연세대학교, 2024년 10월
+  - title:
+      en: Accelerating Objective-Driven Optimal Experimental Design using Machine Learning
+      ko: Accelerating Objective-Driven Optimal Experimental Design using Machine Learning
+    detail:
+      en: Yonsei University, Oct 2023
+      ko: 연세대학교, 2023년 10월
+  - title:
+      en: Accelerating Objective-Driven Optimal Experimental Design using Machine Learning
+      ko: Accelerating Objective-Driven Optimal Experimental Design using Machine Learning
+    detail:
+      en: Sungkyunkwan University, Apr 2023
+      ko: 성균관대학교, 2023년 4월
+  - title:
+      en: Optimal Decision Making in High-Throughput Virtual Screening Pipelines
+      ko: Optimal Decision Making in High-Throughput Virtual Screening Pipelines
+    detail:
+      en: BioSeminar @ Texas A&M University, Apr 2022
+      ko: 텍사스 A&M 대학교 (BioSeminar), 2022년 4월
+  - title:
+      en: Optimal Decision Making for Accelerating Scientific Discovery
+      ko: Optimal Decision Making for Accelerating Scientific Discovery
+    detail:
+      en: CSI Seminar @ Brookhaven National Laboratory, Mar 2022
+      ko: 브룩헤이븐 국립 연구소 (CSI Seminar), 2022년 3월
+  - title:
+      en: Machine Learning Enabled Adaptive Wireless Power Transmission System
+      ko: Machine Learning Enabled Adaptive Wireless Power Transmission System
+    detail:
+      en: BioSeminar @ Texas A&M University, Oct 2020
+      ko: 텍사스 A&M 대학교 (BioSeminar), 2020년 10월
+  - title:
+      en: Accurate Biological Network Alignment through Iterative Optimal Mapping
+      ko: Accurate Biological Network Alignment through Iterative Optimal Mapping
+    detail:
+      en: BioSeminar @ Texas A&M University, Oct 2019
+      ko: 텍사스 A&M 대학교 (BioSeminar), 2019년 10월
+- heading:
+    en: Teaching
+    ko: 강의
+  entries:
+  - title:
+      en: Deep Learning (4-1)
+      ko: 딥러닝 (4-1)
+  - title:
+      en: Image Signal Processing (4-2)
+      ko: 영상신호처리 (4-2)
+  - title:
+      en: Digital Signal Processing (3-2)
+      ko: 디지털신호처리 (3-2)
+  - title:
+      en: Probability and Statistics (3-1)
+      ko: 확률과 통계 (3-1)
+  - title:
+      en: Electromagnetics (2-2)
+      ko: 전자기학 (2-2)
+  - title:
+      en: Calculus I (1-1)
+      ko: 대학수학 I (1-1)

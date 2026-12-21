@@ -1,0 +1,90 @@
+---
+import {lab, professor, members, research, papers, positions, labels, kinds, link, num} from '../lib/data';
+import Arrow from './Arrow.astro';
+import Paper from './Paper.astro';
+import Glyph from './Glyph.astro';
+import Records from './Records.astro';
+const {lang:l,page}=Astro.props;
+const en=l==='en', isProf=page==='professor';
+---
+<div class:list={['shell','inside',page]}>
+  <div class="page-head">
+    <div>
+      <a class="eyebrow" href={link(l)}><Arrow dir="left" size={16}/> {en?'Lab home':'연구실 홈'}</a>
+      <h1>{isProf?professor.name[l]:labels[page][l]}</h1>
+      {isProf && <>
+        <p class="affiliation"><strong>{professor.position[l]}</strong><br/>{professor.department[l]}<br/>{professor.university[l]}</p>
+        <div class="links">
+          <a href={'mailto:'+professor.email}>{professor.email}<Arrow/></a>
+          {Object.entries(professor.links).map(([key,href])=><a href={href}>{key==='Github'?'GitHub':key}<Arrow/></a>)}
+        </div></>}
+      {page==='research' && <p class="lead">{research.overview[l]}</p>}
+      {page==='positions' && <div class="term">{lab.term[l]}</div>}
+    </div>
+    {isProf && <img class="portrait" src="/woo.webp" alt={lab.professor[l]} width="439" height="584"/>}
+  </div>
+  {isProf && <Records groups={professor.sections} lang={l}/>}
+  {page==='research' && <>
+    <nav class="jump">{research.areas.map((a,i)=><a href={'#area-'+(i+1)} aria-label={en?a.title.en:a.subtitle.ko} title={en?a.title.en:a.subtitle.ko}>{num(i)}</a>)}<a href="#grants">{en?'Research grants':'연구 과제'}<Arrow dir="down"/></a></nav>
+    {research.areas.map((a,i)=><section class="area" id={'area-'+(i+1)}>
+      <div class="area-head">
+        <Glyph i={i}/><span class="mono">{num(i)}</span>
+        <h2>{en?a.title.en:a.subtitle.ko}</h2>
+        <span>{en?a.subtitle.en:a.title.ko}</span>
+      </div>
+      <div>
+        <p class="summary">{a.summary[l]}</p>
+        {a.topics.map(t=><div class="topic"><h3>{t.title[l]}</h3><p>{t.detail[l]}</p></div>)}
+      </div>
+    </section>)}
+    <h2 class="subhead" id="grants">{en?'Research grants':'연구 과제'}</h2>
+    <Records groups={research.grants} lang={l}/>
+  </>}
+  {page==='members' && <>
+    <a href={link(l,'positions')} class="notice"><span><span class="dot"></span>{en?'Open positions':'연구원 모집'}</span><div>{lab.opening[l]} <span class="term">{lab.term[l]}</span></div><Arrow size={22}/></a>
+    {members.map(g=><section class="record">
+      <h2>{g.group[l]}</h2>
+      <div>{g.names.map(n=><div class="item"><h3>{n[l].split(' (')[0]}</h3>{n[l].includes(' (')&&<p>{n[l].split(' (')[1].slice(0,-1)}</p>}</div>)}</div>
+    </section>)}
+  </>}
+  {page==='positions' && <div class="prose">
+    <article set:html={positions[l]}/>
+    <a class="apply" href={'mailto:'+professor.email+'?subject='+encodeURIComponent(lab.subject)}>{lab.contact[l]}<Arrow/></a>
+  </div>}
+  {page==='publications' && <>
+    <div class="filters" hidden>
+      <div>
+        <button aria-pressed="true" data-kind="all">{en?'All':'전체'} <span>{Object.values(papers).flat().length}</span></button>
+        {Object.entries(kinds).map(([key,title])=><button data-kind={key} aria-pressed="false">{title[l]} <span>{papers[key].length}</span></button>)}
+      </div>
+      <label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label={en?'Search publications':'논문 검색'} placeholder={en?'Title, author, year':'제목, 저자, 연도'}/></label>
+    </div>
+    <p class="no-results" role="status" hidden>{en?'No results. Try a different search or category.':'해당하는 논문이 없습니다. 다른 검색어나 분류를 선택해 주세요.'}</p>
+    {Object.entries(kinds).map(([key,title])=><section class="pub-list" data-section={key}>
+      <h2>{title[l]}</h2>
+      {papers[key].map((p,i)=><Paper paper={p} number={key==='review'?i+1:papers[key].length-i}/>)}
+    </section>)}
+    <script is:inline>
+      (()=>{
+        const filters=document.querySelector('.filters'),input=filters.querySelector('input');
+        const buttons=[...filters.querySelectorAll('button')],lists=[...document.querySelectorAll('[data-section]')];
+        let kind='all';
+        function update(){
+          buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));
+          const q=input.value.trim().toLowerCase().split(/\s+/);
+          lists.forEach(list=>{
+            list.querySelectorAll('article').forEach(p=>{
+              const t=p.textContent.toLowerCase();
+              p.hidden=!q.every(w=>t.includes(w));
+            });
+            list.hidden=(kind!=='all'&&list.dataset.section!==kind)||!list.querySelector('article:not([hidden])');
+          });
+          document.querySelector('.no-results').hidden=lists.some(s=>!s.hidden);
+        }
+        buttons.forEach(b=>b.onclick=()=>{kind=b.dataset.kind;update()});
+        input.oninput=update;filters.hidden=false;update();
+      })();
+    </script>
+  </>}
+</div>
