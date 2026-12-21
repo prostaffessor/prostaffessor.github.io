@@ -6,14 +6,19 @@ import sharp from 'sharp';
 const text=file=>readFile(file,'utf8');
 const files=await readdir('dist',{recursive:true});
 const origin='https://prostaffessor.github.io';
-const image=await sharp('dist/csl-cover-v2.jpg').metadata();
+const image=await sharp('dist/csl-cover-v3.jpg').metadata();
 assert.equal(image.width,1200);
 assert.equal(image.height,630);
+for(const file of ['stage','magnetic','minimum','fourier','breaker','arcade']){
+  await access('dist/play/'+file+'.js');
+}
 const papers=parse(await text('src/data/publications.yaml'));
 const count=Object.values(papers).flat().length;
 const lab=parse(await text('src/data/lab.yaml'));
 for(const lang of ['en','ko']){
   const html=await text('dist/'+(lang==='ko'?'ko/':'')+'index.html');
+  assert(html.includes('data-mode="magnetic"')&&html.includes('/play/stage.js'));
+  assert.equal((html.match(/data-index="/g)||[]).length,4);
   const hero=html.split('class="focus"')[1].split('</ul>')[0];
   assert( hero.includes(lab.focus) );
   const rendered=[...hero.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1].replaceAll('&amp;','&'));
@@ -33,8 +38,8 @@ const allPhotos=[...gallery.matchAll(/\/_astro\/[^\s"']+\.webp/g)].map(m=>m[0]);
 let n=0;
 for(const file of files.filter(f=>f.endsWith('index.html'))){
   const html=await text('dist/'+file), url=origin+'/'+file.slice(0,-10);
-  assert(html.includes('property="og:image" content="'+origin+'/csl-cover-v2.jpg"'),file);
-  assert(html.includes('name="twitter:image" content="'+origin+'/csl-cover-v2.jpg"'),file);
+  assert(html.includes('property="og:image" content="'+origin+'/csl-cover-v3.jpg"'),file);
+  assert(html.includes('name="twitter:image" content="'+origin+'/csl-cover-v3.jpg"'),file);
   if(file==='notes/index.html')assert(html.includes('noindex, nofollow, noimageindex'));
   else {
     assert(sitemap.includes('<loc>'+url+'</loc>'),file);

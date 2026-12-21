@@ -1,22 +1,36 @@
 ---
 import Arrow from './Arrow.astro';
-import draw from '../lib/figure.js?raw';
+import '../styles/play.css';
 const {lang}=Astro.props;
 const en=lang==='en';
-const names=en?['Trefoil knot','Möbius strip','Torus link']:['세잎매듭','뫼비우스 띠','토러스 링크'];
+const names=en?['Magnetic CSL','Find the Minimum','Fourier Drawing','CSL Breaker']:['마그네틱 CSL','최저점 찾기','푸리에 드로잉','CSL 벽돌깨기'];
 ---
-<figure class="model" data-names={JSON.stringify(names)}>
-  <div class="stage">
-    <i></i><i></i><i></i><i></i>
-    <canvas width="1200" height="1000" tabindex="0" role="img" aria-label={en?'Drag or use arrow keys to rotate the 3D model':'드래그 또는 방향키로 3차원 모형 회전'}></canvas>
-    <noscript><img src="/trefoil.webp" alt={names[0]}/></noscript>
-  </div>
-  <figcaption>
-    <span aria-live="polite"><b>FIG. 01</b> <span>{names[0]}</span></span>
-    <div>
-      <button aria-label={en?'Previous figure':'이전 도형'}><Arrow dir="left" size={17}/></button>
-      <button aria-label={en?'Next figure':'다음 도형'}><Arrow dir="right" size={17}/></button>
+<div class="play-slot">
+  <figure class="play" data-mode="magnetic" aria-label={en?'CSL Playground':'CSL 플레이그라운드'}>
+    <div class="screen">
+      <div class="surface"><div class="fallback"><noscript><img class="fallback-art" width="1080" height="820" alt="CSL" src="/magnetic-csl.webp"/></noscript></div></div>
+      <div class="choices" hidden>
+        <span class="list-heading">CSL PLAYGROUND</span>
+        {names.map((name,i)=><button type="button" data-index={i} data-name={name}><span>0{i+1}</span>{name}<Arrow dir="right"/></button>)}
+      </div>
     </div>
-  </figcaption>
-</figure>
-<script is:inline set:html={draw}></script>
+    <figcaption hidden>
+      <button type="button" class="chooser" aria-expanded="false">
+        <b>01 / 04</b><span aria-live="polite">{names[0]}</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
+      <div class="play-nav">
+        <button type="button" class="expand">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path class="out" d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/>
+            <path class="in" d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/>
+          </svg>
+        </button>
+        <button type="button" class="prev" aria-label={en?'Previous activity':'이전 체험'}><Arrow dir="left"/></button>
+        <button type="button" class="next" aria-label={en?'Next activity':'다음 체험'}><Arrow dir="right"/></button>
+      </div>
+    </figcaption>
+  </figure>
+</div>
+<dialog class="big-play" aria-label={en?'CSL Playground':'CSL 플레이그라운드'}></dialog>
+<script is:inline defer src="/play/stage.js"></script>

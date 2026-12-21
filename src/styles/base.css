@@ -20,7 +20,7 @@ svg{vertical-align:middle;flex-shrink:0}
 .skip:focus{top:10px}
 .shell{width:min(88%,1280px);margin-inline:auto}
 header{position:relative;z-index:5}
-.topbar,.brand,#mainnav,.switch,.menu,.eyebrow,.pi,.pi strong,.notice,.notice>span,.notice>div,.rowtitle,.more,.model figcaption,.model figcaption div,.areas a>div,.links,.links a,.filters,.filters>div,.filters label,.apply,footer,footer a,.jump,.jump a{display:flex;align-items:center}
+.topbar,.brand,#mainnav,.switch,.menu,.eyebrow,.pi,.pi strong,.notice,.notice>span,.notice>div,.rowtitle,.more,.areas a>div,.links,.links a,.filters,.filters>div,.filters label,.apply,footer,footer a,.jump,.jump a{display:flex;align-items:center}
 .topbar{height:88px;border-bottom:1px solid var(--line);gap:clamp(26px,3vw,48px)}
 .brand{font-size:29px;letter-spacing:-.065em;font-weight:720;line-height:1;gap:9px;margin-right:auto}
 .brand img{margin-left:-3px}
@@ -32,7 +32,7 @@ header{position:relative;z-index:5}
 .intro{display:grid;grid-template-columns:50% 50%;align-items:center;padding-block:clamp(58px,4.8vw,76px) clamp(54px,4.6vw,72px)}
 .identity{position:relative;pointer-events:none;z-index:1}
 .identity>*{pointer-events:auto;width:fit-content}
-.eyebrow,.mono,.model figcaption>span{font:400 12px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.eyebrow,.mono{font:400 12px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
 .eyebrow{color:var(--blue);gap:12px;font-weight:500}
 .university:before{content:"";width:28px;height:2px;background:var(--blue)}
 .eyebrow:lang(ko){line-height:1.5;font-size:14px;font-weight:600;letter-spacing:.04em}
@@ -104,21 +104,6 @@ header{position:relative;z-index:5}
 .pi strong{font-size:16px;line-height:1.4;gap:6px;font-weight:610}
 .pi small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .pi svg{color:var(--blue)}
-.model{width:96%;justify-self:end;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-@media(min-width:701px){html:lang(ko) .stage{min-height:clamp(240px,26vw,395px)}}
-.stage{position:relative;flex-grow:1;min-height:0}
-.stage canvas,.stage noscript img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;cursor:grab;touch-action:pan-y}
-.stage canvas:active{cursor:grabbing}
-.stage i{position:absolute;width:11px;height:11px;background:linear-gradient(#9ca6bd,#9ca6bd) center/1px 100% no-repeat,linear-gradient(#9ca6bd,#9ca6bd) center/100% 1px no-repeat}
-.stage i:nth-child(2),.stage i:nth-child(4){right:0}
-.stage i:nth-child(n+3){bottom:0}
-.model figcaption{justify-content:space-between;margin-top:22px}
-.model figcaption>span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:13px}
-.model figcaption b{font-weight:400;color:var(--blue)}
-.model figcaption b:after{content:"";display:inline-block;width:24px;height:1px;vertical-align:middle;background:#acb4c5;margin-left:13px}
-.model figcaption div{gap:9px}
-.model button{width:37px;height:37px;border:1px solid #c5cbd5;border-radius:50%;display:grid;place-items:center}
-.model button:hover{color:white;background:var(--blue);border-color:var(--blue)}
 .notice{gap:5%;border-block:1px solid #c6cbd5;min-height:85px;font-weight:510}
 .notice>span{font-size:15px;gap:12px;white-space:nowrap}
 .dot{height:8px;width:8px;background:var(--blue);border-radius:50%;margin-left:4px;box-shadow:0 0 0 4px #e4ebff}
@@ -204,7 +189,6 @@ footer span{color:var(--muted)}
   .notice>div{font-size:15px}
   .areas a{padding:22px 16px}
   .areas h3{font-size:18px}
-  .model figcaption{margin-top:14px}
   .page-head{padding:52px 0}
   .record,.area{grid-template-columns:30% 1fr}
   .area .summary{font-size:19px}
@@ -245,12 +229,6 @@ footer span{color:var(--muted)}
   .pi strong{font-size:15px}
   .pi small{font-size:12px;margin:0}
   .pi img{width:40px;height:40px}
-  .model{width:100%}
-  .stage{aspect-ratio:1.35;flex:none;max-height:385px}
-  .model figcaption>span{font-size:10px;gap:9px}
-  .model figcaption b:after{width:16px;margin-left:9px}
-  .model button{width:42px;height:42px}
-  .model figcaption{margin-top:12px}
   .notice>div{font-size:15px;display:block}
   .notice .term{display:inline-block;margin-left:4px;padding:2px 7px}
   .block{padding-top:52px}
