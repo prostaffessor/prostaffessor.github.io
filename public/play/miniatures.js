@@ -107,7 +107,17 @@
     c.scale(2,2);
     let frame=0;
     function render(t){c.save();paint(c,t);c.restore()}
-    function stop(){cancelAnimationFrame(frame);frame=0;render(0)}
+    // The resting tile uses a two-ink print. The animation restores the game's original palette.
+    function stop(){
+      cancelAnimationFrame(frame);frame=0;render(0);
+      const image=c.getImageData(0,0,c.canvas.width,c.canvas.height),rgb=image.data;
+      for(let j=0;j<rgb.length;j+=4){
+        const lum=(rgb[j]*.32+rgb[j+1]*.53+rgb[j+2]*.15)/255;
+        const v=Math.min(1,Math.max(0,i===0?(1-lum)*1.38:(lum-.065)*1.34));
+        rgb[j]=10+v*244;rgb[j+1]=27+v*190;rgb[j+2]=47+v*85;
+      }
+      c.putImageData(image,0,0);
+    }
     function start(){
       if(frame||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       const begin=performance.now();

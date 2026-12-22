@@ -6,13 +6,13 @@
 
 1. `preview/index.html`을 브라우저에서 열면 설치 없이 확인할 수 있습니다. GitHub에서 소스만 내려받았다면 아래의 설치 후 `npm run offline`으로 미리보기를 만드세요. 폴더 안의 파일을 함께 보관하세요.
 2. 상단의 **한국어**를 누르면 같은 페이지의 한국어판이 열립니다. 연구 분야 링크로 이동한 상태에서도 보고 있던 분야가 유지됩니다.
-3. 첫 화면의 CSL 입자를 터치하거나 드래그해 보세요. 로고 아래 미리보기 세 개에 마우스를 올리면 각 게임의 짧은 애니메이션이 재생됩니다. 클릭하거나 터치하면 게임이 열립니다. 게임 아래의 **게임 목록**(All games)을 누르면 미리보기로 돌아옵니다.
+3. 첫 화면의 금색 심벌을 터치하거나 드래그해 보세요. 로고 아래 미리보기 세 개에 마우스를 올리면 각 게임의 짧은 애니메이션이 재생됩니다. 클릭하거나 터치하면 게임이 열립니다. 게임 아래의 **게임 목록**(All games)을 누르면 미리보기로 돌아옵니다.
 4. 논문 페이지에서 논문 유형을 선택하거나 제목, 저자, 연도로 검색할 수 있습니다.
 5. 화면 맨 아래 오른쪽의 **작은 회색 로고**를 누르면 사진첩이 열립니다. 사진을 누르면 확대되고, 좌우로 쓸어 넘기거나 방향키로 이동합니다. Esc로 닫습니다.
 
 ## CSL Playground
 
-- [Magnetic CSL](https://prostaffessor.github.io/#magnetic)에서 입자를 흩어 보세요. 평소에는 화면이 보일 때만 움직이며, 잠시 후에는 터치나 마우스 입력을 기다립니다.
+- [Magnetic CSL](https://prostaffessor.github.io/#magnetic)에서 입자를 흩어 보세요. 화면을 터치하거나 마우스를 움직이거나 심벌에 키보드 초점을 맞추고 스페이스바를 누르면 입자가 움직입니다.
 - [Find the Minimum](https://prostaffessor.github.io/#minimum)에서는 사람과 베이지안 최적화 알고리즘이 각자 10번씩 높이를 측정합니다. 낮은 점수가 이깁니다. 첫 화면의 선은 장식입니다. 측정할 때마다 나타나는 색은 사람의 관측만으로 추정한 높이이며 실제 지형은 마지막에 공개됩니다. 입체도는 좌우로 돌릴 수 있고 지도로 바꿀 수 있습니다. 새로고침하거나 ↻를 누르면 다른 지형이 생성됩니다.
 - [Fourier Drawing](https://prostaffessor.github.io/#fourier)에서는 한 획으로 그린 선의 끝과 시작을 잇고 균일한 간격의 256점을 푸리에 변환합니다. 슬라이더로 진폭이 큰 성분부터 1~96개를 사용해 그림을 재구성합니다. 그림은 기기에서만 처리됩니다.
 - [CSL Breaker](https://prostaffessor.github.io/#breaker)에서는 손가락, 마우스 또는 방향키로 패들을 움직입니다. 스페이스바로 시작하거나 멈춥니다. 기회는 세 번이고 최고 점수는 브라우저에 저장됩니다.
@@ -31,7 +31,8 @@
 | 논문 | `src/data/publications.yaml` |
 | 긴 모집 공고 | `src/data/positions.en.md`, `src/data/positions.ko.md` |
 | 사진과 글 | `src/journal/` |
-| 교수 사진과 연구실 공유 이미지 | `public/woo.webp`, `public/csl-cover-v3.jpg` |
+| 로고와 테두리 | `public/mark.svg`, `src/assets/neural.svg`, `src/assets/astrolabe.svg` |
+| 교수 사진과 연구실 공유 이미지 | `public/woo.webp`, `public/csl-cover-v4.jpg` |
 
 ### 한영 입력
 

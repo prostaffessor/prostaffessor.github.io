@@ -6,6 +6,7 @@ import Glyph from './Glyph.astro';
 import Paper from './Paper.astro';
 const {lang:l}=Astro.props, en=l==='en';
 ---
+<div class="royal-hero">
 <section class="intro shell">
   <div class="identity">
     <div class="eyebrow university">{professor.university[l]}</div>
@@ -27,6 +28,7 @@ const {lang:l}=Astro.props, en=l==='en';
   </div>
   <Figure lang={l}/>
 </section>
+</div>
 <div class="shell">
   <a href={link(l,'positions')} class="notice">
     <span><span class="dot"></span>{en?'Open positions':'연구원 모집'}</span>

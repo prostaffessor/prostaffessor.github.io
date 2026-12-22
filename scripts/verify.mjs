@@ -6,7 +6,7 @@ import sharp from 'sharp';
 const text=file=>readFile(file,'utf8');
 const files=await readdir('dist',{recursive:true});
 const origin='https://prostaffessor.github.io';
-const image=await sharp('dist/csl-cover-v3.jpg').metadata();
+const image=await sharp('dist/csl-cover-v4.jpg').metadata();
 assert.equal(image.width,1200);
 assert.equal(image.height,630);
 for(const file of ['stage','magnetic','minimum','fourier','breaker','arcade','miniatures']){
@@ -39,8 +39,8 @@ const allPhotos=[...gallery.matchAll(/\/_astro\/[^\s"']+\.webp/g)].map(m=>m[0]);
 let n=0;
 for(const file of files.filter(f=>f.endsWith('index.html'))){
   const html=await text('dist/'+file), url=origin+'/'+file.slice(0,-10);
-  assert(html.includes('property="og:image" content="'+origin+'/csl-cover-v3.jpg"'),file);
-  assert(html.includes('name="twitter:image" content="'+origin+'/csl-cover-v3.jpg"'),file);
+  assert(html.includes('property="og:image" content="'+origin+'/csl-cover-v4.jpg"'),file);
+  assert(html.includes('name="twitter:image" content="'+origin+'/csl-cover-v4.jpg"'),file);
   if(file==='notes/index.html')assert(html.includes('noindex, nofollow, noimageindex'));
   else {
     assert(sitemap.includes('<loc>'+url+'</loc>'),file);

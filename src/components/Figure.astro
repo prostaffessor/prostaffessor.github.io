@@ -1,4 +1,5 @@
 ---
+import emblem from '../assets/neural.svg?raw';
 import Arrow from './Arrow.astro';
 import '../styles/play.css';
 const {lang}=Astro.props;
@@ -9,7 +10,7 @@ const games=en?['Beat AI','Fourier Draw','CSL Breaker']:['AI와 대결','푸리�
 <div class="play-slot">
   <figure class="play" data-mode="magnetic" aria-label={en?'CSL Playground':'CSL 플레이그라운드'}>
     <div class="screen">
-      <div class="surface"><div class="fallback"><noscript><img class="fallback-art" width="1080" height="820" alt="CSL" src="/magnetic-csl.webp"/></noscript></div></div>
+      <div class="surface" data-symbol={emblem}><div class="fallback"><noscript><img class="fallback-art" width="240" height="240" alt="CSL" src="/mark.svg"/></noscript></div></div>
       <div class="choices" hidden>
         <span class="list-heading">CSL PLAYGROUND</span>
         {names.map((name,i)=><button type="button" data-index={i} data-name={name}><span>0{i+1}</span>{name}<Arrow dir="right"/></button>)}

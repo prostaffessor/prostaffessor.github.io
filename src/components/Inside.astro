@@ -7,8 +7,9 @@ import Records from './Records.astro';
 const {lang:l,page}=Astro.props;
 const en=l==='en', isProf=page==='professor';
 ---
-<div class:list={['shell','inside',page]}>
-  <div class="page-head">
+<div class:list={['inside',page]}>
+  <div class="banner">
+  <div class="page-head shell">
     <div>
       <a class="eyebrow" href={link(l)}><Arrow dir="left" size={16}/> {en?'Lab home':'연구실 홈'}</a>
       <h1>{isProf?professor.name[l]:labels[page][l]}</h1>
@@ -23,6 +24,8 @@ const en=l==='en', isProf=page==='professor';
     </div>
     {isProf && <img class="portrait" src="/woo.webp" alt={lab.professor[l]} width="439" height="584"/>}
   </div>
+  </div>
+  <div class="shell">
   {isProf && <Records groups={professor.sections} lang={l}/>}
   {page==='research' && <>
     <nav class="jump">{research.areas.map((a,i)=><a href={'#area-'+(i+1)} aria-label={en?a.title.en:a.subtitle.ko} title={en?a.title.en:a.subtitle.ko}>{num(i)}</a>)}<a href="#grants">{en?'Research grants':'연구 과제'}<Arrow dir="down"/></a></nav>
@@ -87,4 +90,5 @@ const en=l==='en', isProf=page==='professor';
       })();
     </script>
   </>}
+  </div>
 </div>

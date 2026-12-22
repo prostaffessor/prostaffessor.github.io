@@ -3,7 +3,7 @@ import {lab, professor, link, labels} from '../lib/data';
 const {lang, page, journal=false}=Astro.props;
 const title=journal?'Field notes':page==='home'?lab.name[lang]+' · '+professor.university[lang]:labels[page][lang]+' · '+lab.name[lang];
 const desc=journal?'Field notes':professor.university[lang]+' · '+lab.professor[lang]+' — '+lab.focus+' · '+lab.keywords.map(k=>k[lang]).join(' · ');
-const share=new URL('/csl-cover-v3.jpg',Astro.site);
+const share=new URL('/csl-cover-v4.jpg',Astro.site);
 const canonical=new URL(journal?'/notes/':link(lang,page),Astro.site);
 ---
 <meta charset="UTF-8" />
