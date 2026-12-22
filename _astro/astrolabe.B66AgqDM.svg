@@ -1,0 +1,75 @@
+<svg viewBox="-300 -300 600 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2=".78" y2="1">
+  <stop stop-color="#ac7531"/><stop offset=".26" stop-color="#f0d586"/><stop offset=".52" stop-color="#b38235"/><stop offset=".8" stop-color="#f8dd99"/><stop offset="1" stop-color="#bd873a"/>
+ </linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2=".35">
+  <stop stop-color="#f5d892"/><stop offset=".55" stop-color="#bf8a39"/><stop offset="1" stop-color="#ebba61"/>
+ </linearGradient>
+ <radialGradient id="glow"><stop stop-color="#163256" stop-opacity=".92"/><stop offset=".92" stop-color="#08172e" stop-opacity=".92"/><stop offset="1" stop-color="#041226" stop-opacity=".72"/></radialGradient>
+ <g id="laurel">
+  <path d="M26 259Q8 245 -13 244A244 244 0 0 1 -222 -101" stroke="url(#gold)" stroke-width="2.3" stroke-linecap="round"/>
+
+<g transform="rotate(3.5) translate(0 244) scale(0.88)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(12.8) translate(0 244) scale(0.90)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(22.1) translate(0 244) scale(0.93)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(31.4) translate(0 244) scale(0.95)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(40.7) translate(0 244) scale(0.97)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(50.0) translate(0 244) scale(1.00)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(59.3) translate(0 244) scale(0.97)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(68.6) translate(0 244) scale(0.95)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(77.9) translate(0 244) scale(0.90)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(87.2) translate(0 244) scale(0.85)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(96.5) translate(0 244) scale(0.80)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+<g transform="rotate(105.8) translate(0 244) scale(0.75)"><use href="#blade" transform="rotate(-25)"/><use href="#blade" transform="translate(-11 0) rotate(24) scale(.83 -.8)"/></g>
+  <use href="#blade" transform="rotate(113) translate(0 245) rotate(8) scale(.92 .95)"/>
+ </g>
+ <g id="blade">
+  <path d="M0 0C-16 -2 -24 -20 -56 -6C-31 -4 -25 1 0 0Z" fill="url(#leaf)"/>
+  <path d="M0 1.2C-25 2 -32 -3 -55 -5C-33 12 -22 8 0 1.2Z" fill="url(#gold)"/>
+ </g>
+ <g id="star" fill="url(#gold)"><path d="M0 -16Q1 -2 11 0Q1 2 0 16Q-1 2 -11 0Q-1 -2 0 -16"/></g>
+</defs>
+<circle r="216" fill="url(#glow)" stroke="url(#gold)" stroke-width="2.5"/>
+<circle r="210" stroke="#d4af64" stroke-width=".9"/>
+<circle r="193" stroke="url(#gold)" stroke-width="1.8"/>
+<circle r="187" stroke="#d6b566" stroke-opacity=".72" stroke-width=".7"/>
+<g stroke="#e8c579">
+<path stroke-width="1" opacity="0.68" d="M7.0 201.9L7.2 206.9M14.1 201.5L14.4 206.5M21.1 200.9L21.6 205.9M28.1 200.0L28.8 205.0M42.0 197.6L43.0 202.5M48.9 196.0L50.1 200.9M55.7 194.2L57.1 199.0M62.4 192.1L64.0 196.9M75.7 187.3L77.5 191.9M82.2 184.5L84.2 189.1M88.6 181.6L90.7 186.1M94.8 178.4L97.2 182.8M107.0 171.3L109.7 175.5M113.0 167.5L115.8 171.6M118.7 163.4L121.7 167.5M124.4 159.2L127.4 163.1M135.2 150.1L138.5 153.8M140.3 145.3L143.8 148.9M145.3 140.3L148.9 143.8M150.1 135.2L153.8 138.5M159.2 124.4L163.1 127.4M163.4 118.7L167.5 121.7M167.5 113.0L171.6 115.8M171.3 107.0L175.5 109.7M178.4 94.8L182.8 97.2M181.6 88.6L186.1 90.7M184.5 82.2L189.1 84.2M187.3 75.7L191.9 77.5M192.1 62.4L196.9 64.0M194.2 55.7L199.0 57.1M196.0 48.9L200.9 50.1M197.6 42.0L202.5 43.0M200.0 28.1L205.0 28.8M200.9 21.1L205.9 21.6M201.5 14.1L206.5 14.4M201.9 7.0L206.9 7.2M201.9 -7.0L206.9 -7.2M201.5 -14.1L206.5 -14.4M200.9 -21.1L205.9 -21.6M200.0 -28.1L205.0 -28.8M197.6 -42.0L202.5 -43.0M196.0 -48.9L200.9 -50.1M194.2 -55.7L199.0 -57.1M192.1 -62.4L196.9 -64.0M187.3 -75.7L191.9 -77.5M184.5 -82.2L189.1 -84.2M181.6 -88.6L186.1 -90.7M178.4 -94.8L182.8 -97.2M171.3 -107.0L175.5 -109.7M167.5 -113.0L171.6 -115.8M163.4 -118.7L167.5 -121.7M159.2 -124.4L163.1 -127.4M150.1 -135.2L153.8 -138.5M145.3 -140.3L148.9 -143.8M140.3 -145.3L143.8 -148.9M135.2 -150.1L138.5 -153.8M124.4 -159.2L127.4 -163.1M118.7 -163.4L121.7 -167.5M113.0 -167.5L115.8 -171.6M107.0 -171.3L109.7 -175.5M94.8 -178.4L97.2 -182.8M88.6 -181.6L90.7 -186.1M82.2 -184.5L84.2 -189.1M75.7 -187.3L77.5 -191.9M62.4 -192.1L64.0 -196.9M55.7 -194.2L57.1 -199.0M48.9 -196.0L50.1 -200.9M42.0 -197.6L43.0 -202.5M28.1 -200.0L28.8 -205.0M21.1 -200.9L21.6 -205.9M14.1 -201.5L14.4 -206.5M7.0 -201.9L7.2 -206.9M-7.0 -201.9L-7.2 -206.9M-14.1 -201.5L-14.4 -206.5M-21.1 -200.9L-21.6 -205.9M-28.1 -200.0L-28.8 -205.0M-42.0 -197.6L-43.0 -202.5M-48.9 -196.0L-50.1 -200.9M-55.7 -194.2L-57.1 -199.0M-62.4 -192.1L-64.0 -196.9M-75.7 -187.3L-77.5 -191.9M-82.2 -184.5L-84.2 -189.1M-88.6 -181.6L-90.7 -186.1M-94.8 -178.4L-97.2 -182.8M-107.0 -171.3L-109.7 -175.5M-113.0 -167.5L-115.8 -171.6M-118.7 -163.4L-121.7 -167.5M-124.4 -159.2L-127.4 -163.1M-135.2 -150.1L-138.5 -153.8M-140.3 -145.3L-143.8 -148.9M-145.3 -140.3L-148.9 -143.8M-150.1 -135.2L-153.8 -138.5M-159.2 -124.4L-163.1 -127.4M-163.4 -118.7L-167.5 -121.7M-167.5 -113.0L-171.6 -115.8M-171.3 -107.0L-175.5 -109.7M-178.4 -94.8L-182.8 -97.2M-181.6 -88.6L-186.1 -90.7M-184.5 -82.2L-189.1 -84.2M-187.3 -75.7L-191.9 -77.5M-192.1 -62.4L-196.9 -64.0M-194.2 -55.7L-199.0 -57.1M-196.0 -48.9L-200.9 -50.1M-197.6 -42.0L-202.5 -43.0M-200.0 -28.1L-205.0 -28.8M-200.9 -21.1L-205.9 -21.6M-201.5 -14.1L-206.5 -14.4M-201.9 -7.0L-206.9 -7.2M-201.9 7.0L-206.9 7.2M-201.5 14.1L-206.5 14.4M-200.9 21.1L-205.9 21.6M-200.0 28.1L-205.0 28.8M-197.6 42.0L-202.5 43.0M-196.0 48.9L-200.9 50.1M-194.2 55.7L-199.0 57.1M-192.1 62.4L-196.9 64.0M-187.3 75.7L-191.9 77.5M-184.5 82.2L-189.1 84.2M-181.6 88.6L-186.1 90.7M-178.4 94.8L-182.8 97.2M-171.3 107.0L-175.5 109.7M-167.5 113.0L-171.6 115.8M-163.4 118.7L-167.5 121.7M-159.2 124.4L-163.1 127.4M-150.1 135.2L-153.8 138.5M-145.3 140.3L-148.9 143.8M-140.3 145.3L-143.8 148.9M-135.2 150.1L-138.5 153.8M-124.4 159.2L-127.4 163.1M-118.7 163.4L-121.7 167.5M-113.0 167.5L-115.8 171.6M-107.0 171.3L-109.7 175.5M-94.8 178.4L-97.2 182.8M-88.6 181.6L-90.7 186.1M-82.2 184.5L-84.2 189.1M-75.7 187.3L-77.5 191.9M-62.4 192.1L-64.0 196.9M-55.7 194.2L-57.1 199.0M-48.9 196.0L-50.1 200.9M-42.0 197.6L-43.0 202.5M-28.1 200.0L-28.8 205.0M-21.1 200.9L-21.6 205.9M-14.1 201.5L-14.4 206.5M-7.0 201.9L-7.2 206.9"/>
+<path stroke-width="1.6" opacity="0.9" d="M34.6 196.0L35.9 203.9M68.1 187.0L70.8 194.5M127.9 152.4L133.1 158.6M152.4 127.9L158.6 133.1M187.0 68.1L194.5 70.8M196.0 34.6L203.9 35.9M196.0 -34.6L203.9 -35.9M187.0 -68.1L194.5 -70.8M152.4 -127.9L158.6 -133.1M127.9 -152.4L133.1 -158.6M68.1 -187.0L70.8 -194.5M34.6 -196.0L35.9 -203.9M-34.6 -196.0L-35.9 -203.9M-68.1 -187.0L-70.8 -194.5M-127.9 -152.4L-133.1 -158.6M-152.4 -127.9L-158.6 -133.1M-187.0 -68.1L-194.5 -70.8M-196.0 -34.6L-203.9 -35.9M-196.0 34.6L-203.9 35.9M-187.0 68.1L-194.5 70.8M-152.4 127.9L-158.6 133.1M-127.9 152.4L-133.1 158.6M-68.1 187.0L-70.8 194.5M-34.6 196.0L-35.9 203.9"/>
+<path stroke-width="2.5" opacity="1" d="M0.0 196.0L0.0 207.0M98.0 169.7L103.5 179.3M169.7 98.0L179.3 103.5M196.0 0.0L207.0 0.0M169.7 -98.0L179.3 -103.5M98.0 -169.7L103.5 -179.3M0.0 -196.0L0.0 -207.0M-98.0 -169.7L-103.5 -179.3M-169.7 -98.0L-179.3 -103.5M-196.0 -0.0L-207.0 -0.0M-169.7 98.0L-179.3 103.5M-98.0 169.7L-103.5 179.3"/>
+</g>
+<g stroke="#dfbc72" opacity=".35" stroke-width=".9">
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(0)"/>
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(45)"/>
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(90)"/>
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(135)"/>
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(180)"/>
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(225)"/>
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(270)"/>
+<path d="M-53 -170Q0 -185 53 -170" transform="rotate(315)"/>
+</g>
+<use href="#star" transform="rotate(0) translate(0 -176) scale(0.82)"/>
+<use href="#star" transform="rotate(45) translate(0 -176) scale(0.48)"/>
+<use href="#star" transform="rotate(90) translate(0 -176) scale(0.82)"/>
+<use href="#star" transform="rotate(135) translate(0 -176) scale(0.48)"/>
+<use href="#star" transform="rotate(180) translate(0 -176) scale(0.82)"/>
+<use href="#star" transform="rotate(225) translate(0 -176) scale(0.48)"/>
+<use href="#star" transform="rotate(270) translate(0 -176) scale(0.82)"/>
+<use href="#star" transform="rotate(315) translate(0 -176) scale(0.48)"/>
+<use href="#laurel"/><use href="#laurel" transform="scale(-1 1)"/>
+<g fill="url(#gold)" transform="translate(0 -258)">
+ <path d="M-38 14L-50 -16Q-25 12 -21 -16Q-7 14 0 -22Q7 14 21 -16Q25 12 50 -16L38 14Q0 8 -38 14Z"/>
+ <path d="M-36 18Q0 12 36 18L35 24Q0 18 -35 24Z"/>
+ <path d="M-5 -28L0 -37L5 -28L0 -19Z"/>
+ <circle cx="-51" cy="-19" r="4.2"/><circle cx="51" cy="-19" r="4.2"/><circle cx="-21" cy="-19" r="3.7"/><circle cx="21" cy="-19" r="3.7"/>
+</g>
+<g fill="url(#gold)">
+ <path d="M0 226L12 244L0 262L-12 244Z" stroke="#0e2038" stroke-width="3"/>
+ <path d="M-19 274L0 268L19 274L0 278Z"/>
+</g>
+<g stroke="url(#gold)" stroke-width="1.3" opacity=".85">
+ <path d="M-58 -237A244 244 0 0 0 -167 -178M58 -237A244 244 0 0 1 167 -178"/>
+</g>
+<use href="#star" transform="translate(-180 -165) scale(.75)"/><use href="#star" transform="translate(180 -165) scale(.75)"/>
+</svg>
