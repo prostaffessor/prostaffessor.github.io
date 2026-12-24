@@ -72,8 +72,8 @@ CSLPlay.breaker=api=>{
   const instructions=$('.instruction'),lifeIcons=$('.lives');
   label(reset,t('Restart game','처음부터'));
   label(help,t('Scoring and grades','점수와 등급 안내'));
-  label(canvas,t('Move with touch or arrows. Space starts or pauses.','터치 또는 화살표로 이동, 스페이스바로 시작과 일시정지'));
-  const controlsLabel=canvas.getAttribute("aria-label");
+  // Keep instructions accessible without a native tooltip over the playfield.
+  const controlsLabel=t('Move with touch or arrows. Space starts or pauses.','터치 또는 화살표로 이동, 스페이스바로 시작과 일시정지');
   const W=600,H=390,py=341,r=7,bh=18,bw=29;
   const rows=[
     '01111 01111 10000',
@@ -133,7 +133,7 @@ CSLPlay.breaker=api=>{
       pause:t('Resume','계속'),win:t('Replay','다시'),over:t('Retry','다시')};
     const banner={ready:'PRESS START',serve:'TRY AGAIN',pause:'PAUSED'};
     coin.textContent=txt[mode];splash.hidden=live||done;
-    if(!splash.hidden){splash.innerHTML=pixels(banner[mode]);label(splash,txt[mode])}
+    if(!splash.hidden){splash.innerHTML=pixels(banner[mode]);splash.setAttribute('aria-label',txt[mode])}
     finish.hidden=!done;
     streak.hidden=!live||run.chain<2||calloutAge<=0;
     instructions.textContent=done?t('Max combo ×','최대 콤보 ×')+run.longest:t('Drag or use ← →','드래그 또는 ← → 이동');
