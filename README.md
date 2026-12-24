@@ -8,7 +8,7 @@
 2. 상단의 **한국어**를 누르면 같은 페이지의 한국어판이 열립니다. 연구 분야 링크로 이동한 상태에서도 보고 있던 분야가 유지됩니다.
 3. 첫 화면의 금색 심벌을 터치하거나 드래그해 보세요. 로고 아래 미리보기 세 개에 마우스를 올리면 각 게임의 짧은 애니메이션이 재생됩니다. 클릭하거나 터치하면 게임이 열립니다. 게임 아래의 **게임 목록**(All games)을 누르면 미리보기로 돌아옵니다.
 4. 논문 페이지에서 논문 유형을 선택하거나 제목, 저자, 연도로 검색할 수 있습니다.
-5. 화면 맨 아래 오른쪽의 **작은 회색 로고**를 누르면 사진첩이 열립니다. 사진을 누르면 확대되고, 좌우로 쓸어 넘기거나 방향키로 이동합니다. Esc로 닫습니다.
+5. 화면 맨 아래 오른쪽의 **작은 금색 로고**를 누르면 사진첩이 열립니다. 사진을 누르면 확대되고, 좌우로 쓸어 넘기거나 방향키로 이동합니다. Esc로 닫습니다.
 
 ## CSL Playground
 
@@ -87,6 +87,8 @@ npm run dev
 4. 커밋하고 Push origin을 누릅니다. 기존 GitHub Pages 설정이 [운영 홈페이지](https://prostaffessor.github.io/)를 갱신합니다. [Actions](https://github.com/prostaffessor/prostaffessor.github.io/actions)에서 완료 여부를 볼 수 있습니다.
 
 기존 Jekyll 버전은 [backup/jekyll-d8eef1d](https://github.com/prostaffessor/prostaffessor.github.io/tree/backup/jekyll-d8eef1d)에 보관합니다. 복구하려면 해당 시점의 파일을 운영 브랜치의 새 커밋으로 복원합니다.
+
+브라우저 탭과 상단 메뉴에는 `public/mark.svg`를 사용합니다. 원본을 교체하면 다음 빌드에서 자동으로 새 주소의 SVG와 PNG, 기본 `favicon.ico`, Apple 터치 아이콘이 생성됩니다. 큰 심벌은 `src/assets/neural.svg`에서 관리합니다.
 
 공유 카드에는 [Open Graph](https://ogp.me/)와 Twitter Card로 1200 × 630 연구실 표지를 지정했습니다. 사진첩은 사이트맵에 없으며 별도 문서에서만 사진을 읽습니다. 배포 후 대표 이미지를 바꾸면 파일 이름의 버전을 변경하고 `src/components/Meta.astro`, `scripts/verify.mjs`의 경로도 맞추세요. 기존 링크의 미리보기는 공유 서비스에 이전 결과가 남을 수 있습니다.
 

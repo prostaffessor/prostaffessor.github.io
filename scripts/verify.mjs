@@ -2,6 +2,7 @@ import {readFile, readdir, access} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {parse} from 'yaml';
 import sharp from 'sharp';
+import {icons,mark} from '../src/lib/icons.js';
 
 const text=file=>readFile(file,'utf8');
 const files=await readdir('dist',{recursive:true});
@@ -11,6 +12,18 @@ assert.equal(image.width,1200);
 assert.equal(image.height,630);
 for(const file of ['stage','magnetic','minimum','fourier','breaker','arcade','miniatures']){
   await access('dist/play/'+file+'.js');
+}
+assert.deepEqual(await readFile('dist'+icons.svg),mark,'Favicon must use the current header mark');
+for(const [url,size] of [[icons.png,32],[icons.touch,180],['/apple-touch-icon.png',180]]){
+  const info=await sharp('dist'+url).metadata();
+  assert.deepEqual([info.format,info.width,info.height],['png',size,size],url);
+}
+const ico=await readFile('dist/favicon.ico');
+assert.deepEqual([...ico.subarray(0,6)],[0,0,1,0,3,0]);
+for(const [index,size] of [16,32,48].entries()){
+  const entry=6+16*index, offset=ico.readUInt32LE(entry+12);
+  const info=await sharp(ico.subarray(offset,offset+ico.readUInt32LE(entry+8))).metadata();
+  assert.deepEqual([ico[entry],ico[entry+1],info.width,info.height],[size,size,size,size]);
 }
 const papers=parse(await text('src/data/publications.yaml'));
 const count=Object.values(papers).flat().length;
@@ -39,6 +52,11 @@ const allPhotos=[...gallery.matchAll(/\/_astro\/[^\s"']+\.webp/g)].map(m=>m[0]);
 let n=0;
 for(const file of files.filter(f=>f.endsWith('index.html'))){
   const html=await text('dist/'+file), url=origin+'/'+file.slice(0,-10);
+  for(const [rel,url] of [['icon',icons.svg],['icon',icons.png],['apple-touch-icon',icons.touch]]){
+    const links=html.match(/<link [^>]+>/g)||[];
+    assert(links.some(tag=>tag.includes('rel="'+rel+'"') && tag.includes('href="'+url+'"')),file+' '+url);
+  }
+  assert(!html.includes('"/mark.svg"'),file+' uses the unversioned mark');
   assert(html.includes('property="og:image" content="'+origin+'/csl-cover-v4.jpg"'),file);
   assert(html.includes('name="twitter:image" content="'+origin+'/csl-cover-v4.jpg"'),file);
   if(file==='notes/index.html')assert(html.includes('noindex, nofollow, noimageindex'));
@@ -54,4 +72,4 @@ for(const file of files.filter(f=>f.endsWith('index.html'))){
     await access('dist'+path+(path.endsWith('/')?'index.html':''));
   }
 }
-console.log('Verified '+n+' lab pages, '+count+' publication records, '+photos.length+' journal entries and the 1200×630 share image.');
+console.log('Verified '+n+' lab pages, '+count+' publication records, '+photos.length+' journal entries, versioned icons and the 1200×630 share image.');

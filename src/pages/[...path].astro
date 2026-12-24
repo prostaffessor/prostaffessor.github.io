@@ -1,4 +1,5 @@
 ---
+import {icons} from '../lib/icons.js';
 import '../styles/base.css';
 import Meta from '../components/Meta.astro';
 import Home from '../components/Home.astro';
@@ -20,7 +21,7 @@ const {lang,page}=Astro.props, en=lang==='en', other=en?'ko':'en';
     <a class="skip" href="#content">{en?'Skip to content':'본문 바로가기'}</a>
     <header>
       <div class="shell topbar">
-        <a class="brand" href={link(lang)} aria-label={lab.name[lang]}><img src="/mark.svg" alt="" width="52" height="52"/></a>
+        <a class="brand" href={link(lang)} aria-label={lab.name[lang]}><img src={icons.svg} alt="" width="52" height="52"/></a>
         <nav id="mainnav" aria-label={en?'Navigation':'주 메뉴'}>
           {nav.map(key=><a href={link(lang,key)} aria-current={key===page?'page':undefined}>{labels[key][lang]}</a>)}
         </nav>
@@ -42,7 +43,7 @@ const {lang,page}=Astro.props, en=lang==='en', other=en?'ko':'en';
       </div>
       <a href={'mailto:'+professor.email}>{professor.email} <Arrow size={17}/></a>
       <a href="#top">{en?'Back to top':'맨 위로'} <Arrow dir="up" size={17}/></a>
-      <a class="imprint" href={en?'/notes/':'/notes/#ko'} data-hidden rel="nofollow" aria-label={en?'Field notes':'기록'}><img src="/mark.svg" width="25" height="25" alt=""/></a>
+      <a class="imprint" href={en?'/notes/':'/notes/#ko'} data-hidden rel="nofollow" aria-label={en?'Field notes':'기록'}><img src={icons.svg} width="25" height="25" alt=""/></a>
     </footer>
     <script is:inline>
       (()=>{

@@ -1,4 +1,5 @@
 ---
+import {icons} from '../lib/icons.js';
 import {lab, professor, link, labels} from '../lib/data';
 const {lang, page, journal=false}=Astro.props;
 const title=journal?'Field notes':page==='home'?lab.name[lang]+' · '+professor.university[lang]:labels[page][lang]+' · '+lab.name[lang];
@@ -9,7 +10,9 @@ const canonical=new URL(journal?'/notes/':link(lang,page),Astro.site);
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
-<link rel="icon" type="image/svg+xml" href="/mark.svg"/>
+<link rel="icon" type="image/png" sizes="32x32" href={icons.png}/>
+<link rel="icon" type="image/svg+xml" sizes="any" href={icons.svg}/>
+<link rel="apple-touch-icon" sizes="180x180" href={icons.touch}/>
 <meta name="description" content={desc}/>
 <meta name="robots" content={journal?'noindex, nofollow, noimageindex, nosnippet':'index, follow, max-image-preview:large'}/>
 {journal && <meta name="referrer" content="no-referrer"/>}
